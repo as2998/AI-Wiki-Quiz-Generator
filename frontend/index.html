@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Wiki Quiz Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <h1 class="app-title">AI Wiki Quiz Generator</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('generate')">Generate Quiz</button>
+            <button class="tab-button" onclick="switchTab('history')">Past Quizzes</button>
+        </div>
+
+        <!-- TAB 1: Generate Quiz -->
+        <div id="generate" class="tab-content active">
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="wikiUrl" 
+                    placeholder="Enter Wikipedia URL (e.g., https://en.wikipedia.org/wiki/Alan_Turing)"
+                />
+                <button onclick="generateQuiz()">Generate Wiki Quiz</button>
+            </div>
+
+            <div id="loading" class="loading hidden">Generating quiz... Please wait.</div>
+
+            <div id="quizContainer" class="quiz-container"></div>
+        </div>
+
+        <!-- TAB 2: History -->
+        <div id="history" class="tab-content">
+            <h2>Previously Generated Quizzes</h2>
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>URL</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <!-- History rows will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal for Quiz Details -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalQuizContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
